@@ -39,8 +39,32 @@ pygame.display.set_caption('Змейка')
 clock = pygame.time.Clock()
 
 
-# Тут опишите все классы игры.
-...
+class GameObject:
+    """Класс используется как базовый для всех игровых объектов."""
+
+    position = (GRID_WIDTH, GRID_HEIGHT)
+
+    def __init__(self, body_color):
+        self.body_color = body_color
+
+    def draw(self):
+        """Базовый метод отрисовки объектов на экране."""
+        pass
+
+
+class Apple(GameObject):
+    """Класс используется для описания объекта яблока."""
+
+    def __init__(self, body_color):
+        super().__init__(body_color)
+        body_color = APPLE_COLOR
+
+    def randomize_position():
+        ...
+
+
+class Snake(GameObject):
+    ...
 
 
 def main():
@@ -52,8 +76,8 @@ def main():
     # while True:
     #     clock.tick(SPEED)
 
-        # Тут опишите основную логику игры.
-        # ...
+    # Тут опишите основную логику игры.
+    # ...
 
 
 if __name__ == '__main__':
