@@ -44,6 +44,8 @@ DIRECTION_MAP = {
 
 
 class GameObject:
+    """Класс используется как базовый для всех игровых объектов."""
+
     def __init__(self, position=None, body_color=ERROR_COLOR):
         if position is None:
             self.position = (CENTER_WIDTH, CENTER_HEIGHT)
@@ -52,15 +54,11 @@ class GameObject:
         self.body_color = body_color
 
     def draw(self):
+        """Базовый метод отрисовки объектов на экране."""
         raise NotImplementedError("Метод релизуется в дочерних классах")
 
     def draw_cell(self, position, color=None):
-        """Метод рисует прямоуголник на игровом поле.
-
-        Параметры:
-            position: кортеж (x, y)
-            color: Цвет ячейки
-        """
+        """Метод рисует прямоуголник на игровом поле."""
         if color is None:
             color = self.body_color
         x, y = position
