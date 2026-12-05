@@ -44,9 +44,10 @@ DIRECTION_MAP = {
 
 
 class GameObject:
-    """Класс используется как базовый для всех игровых объектов."""
+    """Базовый класс для всех игровых объектов."""
 
     def __init__(self, position=None, body_color=ERROR_COLOR):
+        # Защита от None: если позицию не передали, ставим в центр
         if position is None:
             self.position = (CENTER_WIDTH, CENTER_HEIGHT)
         else:
@@ -55,7 +56,7 @@ class GameObject:
 
     def draw(self):
         """Базовый метод отрисовки объектов на экране."""
-        raise NotImplementedError("Метод релизуется в дочерних классах")
+        raise NotImplementedError('Метод релизуется в дочерних классах')
 
     def draw_cell(self, position, color=None):
         """Метод рисует прямоуголник на игровом поле."""
@@ -180,7 +181,6 @@ def main():
         head = snake.get_head_position()
 
         if snake.get_head_position() == apple.position:
-            snake.ate_apple = True
             snake.length += 1
             apple.randomize_position(snake)
         elif head in snake.positions[1:]:
